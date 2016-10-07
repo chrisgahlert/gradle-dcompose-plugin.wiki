@@ -39,4 +39,4 @@ https://github.com/docker-java/docker-java#documentation
 
 Please also make sure, that the Project has the Maven Central Repository or a mirror added. This is needed to download the Docker Java Client dependencies.
 
-After applying the plugin you can start by [[defining services|1. Defining services]].
+After applying the plugin you can start by [[defining services|01. Defining services]].
