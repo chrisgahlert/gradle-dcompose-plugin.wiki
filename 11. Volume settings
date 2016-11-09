@@ -1,0 +1,29 @@
+Starting with version 0.8.0 it is possible to define volumes shared
+between containers with custom properties:
+
+```gradle
+dcompose {
+  volumes {
+    dbData
+
+    otherVolume {
+        driver = 'overlay'
+        driverOpts = [opt1: 'value1', opt2: 'value2']
+    }
+  }
+  database {
+    image = 'mysql'
+    binds = [
+      // use the bind method to specify a path
+      dbData.bind('/var/lib/data'),
+
+      // strings will not be interpreted as special "shared volumes"
+      '/host/path:/var/log/mysql',
+
+      // additional properties like 'read only' can be added at the end
+      otherVolume.bind('/somewhere:rw')
+    ]
+  }
+}
+```
+
